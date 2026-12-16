@@ -286,9 +286,9 @@ export function buildServer(getClient: () => Habitica = () => Habitica.fromEnv()
         return {
           name: u.profile?.name,
           level: s.lvl, class: s.class,
-          hp: s.hp, maxHp: s.maxHealth,
+          hp: s.hp, maxHp: s.maxHealth ?? 50,
           exp: s.exp, toNextLevel: s.toNextLevel,
-          mp: s.mp, maxMp: s.maxMP,
+          mp: s.mp, maxMp: s.maxMP ?? undefined,
           gold: s.gp,
           restingInInn: u.preferences?.sleep,
           lastCron: u.lastCron,
